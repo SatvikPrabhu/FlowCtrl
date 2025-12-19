@@ -1,0 +1,34 @@
+package com.proj.FlowCtrl.domain.entity;
+
+import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+import java.util.UUID;
+
+@AllArgsConstructor
+@NoArgsConstructor
+@Data
+@Entity
+public class Task {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.UUID)
+    private UUID id;
+
+    @Column(name = "title", nullable = false)
+    private String title;
+
+    @Column(name = "TaskType", nullable = false)
+    private TaskType tasktype;
+
+    @Column(name = "TaskStatus", nullable = false)
+    private TaskStatus taskStatus;
+
+    @Column(name = "taskOrder", nullable = false)
+    private int taskOrder;
+
+
+
+}
