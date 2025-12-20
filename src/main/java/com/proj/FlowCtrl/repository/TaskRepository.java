@@ -13,4 +13,5 @@ public interface TaskRepository extends JpaRepository<Task, UUID> {
 
     List<Task> findByWorkflowid(UUID workflowId);
 
+    void deleteByWorkflowIdAndTaskId(UUID workflowId, UUID taskId);
 }

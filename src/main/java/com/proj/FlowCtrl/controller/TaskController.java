@@ -33,5 +33,9 @@ public class TaskController {
         return taskMapper.toDto(createdTask);
     }
 
-
+    @DeleteMapping("/{task_id}")
+    public void deleteTask(@PathVariable("workflow_id") UUID workflow_id,
+                           @PathVariable("task_id") UUID task_id){
+        taskService.deleteTask(workflow_id, task_id);
+    }
 }

@@ -11,4 +11,6 @@ public interface TaskService {
     List<Task> listTasks(UUID workflow_id);
 
     Task createTask(UUID workflow_id, Task task);
+
+    void deleteTask(UUID workflow_id, UUID task_id);
 }

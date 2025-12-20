@@ -55,4 +55,27 @@ public class TaskServiceImpl implements TaskService {
         return taskRepository.save(task);
     }
 
+    @Transactional
+    @Override
+    public void deleteTask(UUID workflowId, UUID taskId) {
+
+        Workflow workflow = workflowRepository.findById(workflowId)
+                .orElseThrow(() -> new IllegalArgumentException("Workflow not found"));
+
+        Task task = taskRepository.findById(taskId)
+                .orElseThrow(() -> new IllegalArgumentException("Task not found"));
+
+        if (!task.getWorkflow().getId().equals(workflowId)) {
+            throw new IllegalArgumentException("Task does not belong to this workflow");
+        }
+
+        workflow.getTasks().remove(task);
+
+        int order = 1;
+        for (Task t : workflow.getTasks()) {
+            t.setTaskOrder(order++);
+        }
+    }
+
+
 }
