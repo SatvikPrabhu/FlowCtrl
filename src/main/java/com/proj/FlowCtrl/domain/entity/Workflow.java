@@ -26,9 +26,12 @@ public class Workflow {
     @Column(name = "description", nullable = false)
     private String description;
 
-    @OneToMany(mappedBy = "workflow", cascade = {
-            CascadeType.REMOVE, CascadeType.PERSIST
-    })
+    @OneToMany(
+            mappedBy = "workflow",
+            cascade = CascadeType.ALL,
+            orphanRemoval = true
+    )
+    @OrderBy("taskOrder ASC")
     private List<Task> tasks;
 
     @Column(name = "createdAt", nullable = false)

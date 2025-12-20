@@ -27,8 +27,13 @@ public class Task {
     private TaskStatus taskStatus;
 
     @Column(name = "taskOrder", nullable = false)
-    private int taskOrder;
+    private Integer taskOrder;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "workflow_id", nullable = false)
+    private Workflow workflow;
 
 
-
+    public Task(UUID id, String title, TaskType taskType, TaskStatus taskStatus, Integer integer) {
+    }
 }

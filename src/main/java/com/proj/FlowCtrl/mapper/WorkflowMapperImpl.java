@@ -17,6 +17,16 @@ public class WorkflowMapperImpl implements WorkflowMapper{
     @Override
     public Workflow fromDto(Workflowdto workflowdto) {
         return new Workflow(
+                workflowdto.id(),
+                workflowdto.title(),
+                workflowdto.description(),
+                Optional.ofNullable(workflowdto.tasks())
+                        .map(tasks ->
+                                tasks.stream().map(taskMapper::fromDto)
+                                        .toList())
+                        .orElse(null),
+                null,
+                null
 
         );
     }
