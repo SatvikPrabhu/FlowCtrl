@@ -33,7 +33,10 @@ public class Task {
     @JoinColumn(name = "workflow_id", nullable = false)
     private Workflow workflow;
 
+    @Column(columnDefinition = "TEXT")
+    private String payload;
 
-    public Task(UUID id, String title, TaskType taskType, TaskStatus taskStatus, Integer integer) {
+
+    public Task(UUID id, String title, TaskType taskType, TaskStatus taskStatus, Integer integer, String payload) {
     }
 }

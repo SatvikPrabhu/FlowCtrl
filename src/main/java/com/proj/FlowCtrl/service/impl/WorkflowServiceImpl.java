@@ -1,6 +1,7 @@
 package com.proj.FlowCtrl.service.impl;
 
 import com.proj.FlowCtrl.domain.entity.Workflow;
+import com.proj.FlowCtrl.domain.entity.WorkflowStatus;
 import com.proj.FlowCtrl.mapper.WorkflowMapper;
 import com.proj.FlowCtrl.repository.WorkflowRepository;
 import com.proj.FlowCtrl.service.WorkflowService;
@@ -29,11 +30,11 @@ public class WorkflowServiceImpl implements WorkflowService {
 
     @Override
     public Workflow createWorkflow(Workflow workflow) {
-        if(null != workflow.getId() ){
+        if (workflow.getId() != null) {
             throw new IllegalArgumentException("Workflow already has an Id");
         }
 
-        if(null == workflow.getTitle() || workflow.getTitle().isBlank()){
+        if (workflow.getTitle() == null || workflow.getTitle().isBlank()) {
             throw new IllegalArgumentException("Workflow MUST have a Title");
         }
 
@@ -41,8 +42,12 @@ public class WorkflowServiceImpl implements WorkflowService {
         workflow.setTasks(new ArrayList<>());
         workflow.setCreatedAt(now);
         workflow.setUpdatedAt(now);
+
+        workflow.setWorkflowStatus(WorkflowStatus.PENDING);
+
         return workflowRepository.save(workflow);
     }
+
 
     @Override
     public Optional<Workflow> getWorkflow(UUID workflowId) {
