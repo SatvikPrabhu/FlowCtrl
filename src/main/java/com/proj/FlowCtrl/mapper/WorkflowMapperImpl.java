@@ -20,6 +20,7 @@ public class WorkflowMapperImpl implements WorkflowMapper{
                 workflowdto.id(),
                 workflowdto.title(),
                 workflowdto.description(),
+                workflowdto.workflowStatus(),
                 Optional.ofNullable(workflowdto.tasks())
                         .map(tasks ->
                                 tasks.stream().map(taskMapper::fromDto)
@@ -40,7 +41,8 @@ public class WorkflowMapperImpl implements WorkflowMapper{
                 Optional.ofNullable(workflow.getTasks())
                         .map(tasks ->
                                 tasks.stream().map(taskMapper::toDto).toList())
-                        .orElse(null)
+                        .orElse(null),
+                workflow.getWorkflowStatus()
         );
     }
 }

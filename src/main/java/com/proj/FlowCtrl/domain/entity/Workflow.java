@@ -26,6 +26,10 @@ public class Workflow {
     @Column(name = "description", nullable = false)
     private String description;
 
+    @Enumerated(EnumType.STRING)
+    @Column(name = "workflow_status", nullable = false)
+    private WorkflowStatus workflowStatus = WorkflowStatus.PENDING;
+
     @OneToMany(
             mappedBy = "workflow",
             cascade = CascadeType.ALL,

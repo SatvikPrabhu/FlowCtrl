@@ -24,7 +24,7 @@ public class TaskServiceImpl implements TaskService {
     @Override
     public List<Task> listTasks(UUID workflow_id) {
 
-        return taskRepository.findByWorkflowid(workflow_id);
+        return taskRepository.findByWorkflow_Id(workflow_id);
     }
 
     @Transactional
@@ -47,7 +47,7 @@ public class TaskServiceImpl implements TaskService {
                 .orElseThrow(() -> new IllegalArgumentException("Workflow not found"));
 
         task.setWorkflow(workflow);
-        task.setTaskStatus(TaskStatus.INPROGRESS);
+        task.setTaskStatus(TaskStatus.RUNNING);
         task.setTaskOrder(workflow.getTasks().size() + 1);
 
         workflow.getTasks().add(task);

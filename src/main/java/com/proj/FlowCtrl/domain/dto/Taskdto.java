@@ -10,7 +10,8 @@ public record Taskdto(
         String title,
         TaskType taskType,
         TaskStatus taskStatus,
-        Integer taskOrder
+        Integer taskOrder,
+        String payload
 ) {
 
 }

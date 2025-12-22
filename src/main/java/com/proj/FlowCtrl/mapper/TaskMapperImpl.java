@@ -14,7 +14,8 @@ public class TaskMapperImpl implements TaskMapper{
                 taskdto.title(),
                 taskdto.taskType(),
                 taskdto.taskStatus(),
-                taskdto.taskOrder()
+                taskdto.taskOrder(),
+                taskdto.payload()
         );
     }
 
@@ -25,7 +26,8 @@ public class TaskMapperImpl implements TaskMapper{
                 task.getTitle(),
                 task.getTasktype(),
                 task.getTaskStatus(),
-                task.getTaskOrder()
+                task.getTaskOrder(),
+                task.getPayload()
         );
     }
 }
